@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaking News of 7th D</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+      color: #f5f5f5;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(180, 20, 20, 0.35) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(20, 40, 90, 0.45) 0%, transparent 55%),
+        linear-gradient(160deg, #0a0a12 0%, #1a0a0a 40%, #0d1525 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .masthead {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 3px double rgba(220, 50, 50, 0.7);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #c41e1e;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px rgba(196, 30, 30, 0.55);
+    }
+
+    .live-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .masthead .date-line {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #b8b8c8;
+      letter-spacing: 0.04em;
+    }
+
+    .newspaper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      background: linear-gradient(180deg, #1c1c28 0%, #15151f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      overflow: hidden;
+    }
+
+    .headline-block {
+      padding: 32px 36px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .headline-block h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8f8f8;
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      font-size: 0.82rem;
+      color: #9a9ab0;
+    }
+
+    .meta span strong {
+      color: #d0d0e0;
+      font-weight: 600;
+    }
+
+    .body-content {
+      padding: 28px 36px 36px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #d8d8e4;
+    }
+
+    .body-content p {
+      margin-bottom: 1.15em;
+    }
+
+    .body-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: #ececf4;
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 50, 50, 0.45), transparent);
+      margin: 22px 0;
+    }
+
+    .footer-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 36px;
+      font-size: 0.78rem;
+      color: #6a6a7a;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 600px) {
+      .headline-block,
+      .body-content {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="live-badge">Live</div>
+    <h1>Breaking News of 7th D</h1>
+    <div class="date-line">Saturday, 15 August 2026 &nbsp;•&nbsp; Special Report</div>
+  </header>
+
+  <article class="newspaper">
+    <div class="headline-block">
+      <h2>Major developments unfold as the world watches the events of the 7th D</h2>
+      <div class="meta">
+        <span><strong>By</strong> Staff Desk</span>
+        <span><strong>Updated</strong> just now</span>
+        <span><strong>Category</strong> World / Breaking</span>
+      </div>
+    </div>
+
+    <div class="body-content">
+      <p class="lead">
+   Observing Class 7th D for updates current News.
+      </p>
+
+      <div class="divider"></div>
+
+      <p>
+        Early reports indicate that significant activity has been recorded throughout the day,We ave seen people trying to throw tiffin boxes and pulling down others track pants.      
+</p>
+
+      <p>
+        Officials are currently viewing this case and there are also more news! Manaansh Mahlotra seen crying and fights between Atharva and Ryan continue.
+      </p>
+
+      <p>
+        This is developing information. We will continue to monitor the situation and bring you the latest confirmed information as it becomes available.
+      </p>
+    </div>
+  </article>
+
+  <footer class="footer-bar">
+    Breaking News Desk &nbsp;•&nbsp; Continuous Coverage
+  </footer>
+</body>
+</html>
